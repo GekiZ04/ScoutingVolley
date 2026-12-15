@@ -605,6 +605,30 @@ export function LiveScoutingScreen() {
           >
             Punto B
           </button>
+          {(['A', 'B'] as const).map((squadra) => (
+            <button
+              key={squadra}
+              type="button"
+              onClick={() =>
+                registraAzione({
+                  squadra,
+                  giocatoreId: null,
+                  fondamentale: 'errore',
+                  tipoBattuta: null,
+                  valutazione: '=',
+                  origine: null,
+                  destinazione: null,
+                  toccoMuro: false,
+                }).catch(segnalaErrore)
+              }
+              disabled={occupato}
+              title={`Errore generico della squadra ${squadra}: punto alla squadra ${squadra === 'A' ? 'B' : 'A'}`}
+              data-testid={`errore-generico-${squadra.toLowerCase()}`}
+              className="rounded-lg bg-red-900 px-3 py-1.5 text-xs disabled:opacity-40"
+            >
+              Errore {squadra}
+            </button>
+          ))}
           <button
             type="button"
             onClick={() => setTabellinoAperto(true)}

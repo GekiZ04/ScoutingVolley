@@ -1,5 +1,5 @@
 import { cronologiaSet } from './cronologiaSet';
-import type { Azione, CorrezionePunteggio, Rally, SetPallavolo, Sostituzione, Squadra, TipoBattuta } from './types';
+import type { Azione, CorrezionePunteggio, Fondamentale, Rally, SetPallavolo, Sostituzione, Squadra, TipoBattuta } from './types';
 
 export interface CodiceStriscia {
   chiave: string; // id stabile per React
@@ -9,7 +9,9 @@ export interface CodiceStriscia {
   gesto: string; // azioni dello stesso gesto (stesso timestamp) condividono il valore
 }
 
-const LETTERA = { battuta: 'S', ricezione: 'R', attacco: 'A', muro: 'B' } as const;
+// L'errore generico non ha lettera DataVolley: le sue azioni vengono saltate
+// prima di generare i codici (resta solo il codice punto).
+const LETTERA: Record<Fondamentale, string> = { battuta: 'S', ricezione: 'R', attacco: 'A', muro: 'B', errore: '' };
 
 const TIPO: Record<TipoBattuta, string> = { salto_spin: 'Q', salto_flottante: 'M', flottante: 'H' };
 
@@ -44,7 +46,10 @@ export function codiciSet(params: {
   const risultato: CodiceStriscia[] = [];
 
   for (const r of info) {
-    const delRally = azioni.filter((a) => a.rallyId === r.rallyId).sort((a, b) => a.ordine - b.ordine);
+    // L'errore generico non ha un codice DataVolley: resta solo il codice punto.
+    const delRally = azioni
+      .filter((a) => a.rallyId === r.rallyId && a.fondamentale !== 'errore')
+      .sort((a, b) => a.ordine - b.ordine);
     const tipoBattuta = delRally.find((a) => a.fondamentale === 'battuta')?.tipoBattuta ?? null;
     for (const a of delRally) {
       const numero = a.giocatoreId === null ? null : numeroDi(a.giocatoreId);

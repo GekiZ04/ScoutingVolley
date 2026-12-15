@@ -144,7 +144,10 @@ export function testoDvw(dati: RiepilogoPartita, nomi: Record<Squadra, string>, 
 
     eventiDopo(0, rotA0, rotB0);
     for (const r of cronologia) {
-      const delRally = azioni.filter((a) => a.rallyId === r.rallyId).sort((x, y) => x.ordine - y.ordine);
+      // L'errore generico non ha un codice DataVolley: resta solo il codice punto.
+      const delRally = azioni
+        .filter((a) => a.rallyId === r.rallyId && a.fondamentale !== 'errore')
+        .sort((x, y) => x.ordine - y.ordine);
       const battuta: Azione | null = delRally.find((a) => a.fondamentale === 'battuta') ?? null;
       for (const a of delRally) {
         righe.push(riga(codiceScout(a, numeroDi(a.giocatoreId), battuta), oraDi(a.timestamp), r.rotazioneA, r.rotazioneB));

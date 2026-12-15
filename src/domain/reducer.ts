@@ -22,6 +22,7 @@ const TABELLA_CHIUSURA: Partial<Record<ChiaveChiusura, 'esecutore' | 'avversario
   'muro:#': 'esecutore',
   'muro:=': 'avversario',
   'muro:/': 'avversario',
+  'errore:=': 'avversario',
 };
 
 /**

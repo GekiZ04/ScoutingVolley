@@ -1064,6 +1064,18 @@ describe('LiveScoutingScreen', () => {
       expect(await contaRighe('rallies')).toBe(0);
     });
 
+    it("Errore B registra un errore generico di B, da' il punto ad A e si annulla", async () => {
+      const { userEvent: user } = await apriSet();
+      await user.click(screen.getByTestId('errore-generico-b'));
+      await waitFor(() => expect(screen.getByTestId('punteggio')).toHaveTextContent('1 : 0'));
+      expect(await contaRighe('azioni')).toBe(1);
+
+      await user.click(screen.getByRole('button', { name: 'Annulla' }));
+
+      await waitFor(() => expect(screen.getByTestId('punteggio')).toHaveTextContent('0 : 0'));
+      expect(await contaRighe('azioni')).toBe(0);
+    });
+
     it('gira la squadra B dal pannello Correzioni senza cambiare il punteggio', async () => {
       const { userEvent: user } = await apriSet();
       expect(screen.getByTestId('rotazione-b')).toHaveTextContent('P5: #5 B5');

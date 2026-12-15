@@ -1,5 +1,7 @@
 export type Squadra = 'A' | 'B';
-export type Fondamentale = 'battuta' | 'ricezione' | 'attacco' | 'muro';
+// 'errore' = errore generico di squadra (fallo, invasione non da muro, ecc.)
+// registrato senza giocatrice: fa perdere il punto a chi lo commette.
+export type Fondamentale = 'battuta' | 'ricezione' | 'attacco' | 'muro' | 'errore';
 export type TipoBattuta = 'flottante' | 'salto_flottante' | 'salto_spin';
 export type Valutazione = '#' | '+' | '!' | '-' | '/' | '=';
 export type Ruolo = 'palleggiatore' | 'opposto' | 'schiacciatore' | 'centrale' | 'libero';

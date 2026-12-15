@@ -119,6 +119,14 @@ describe('determinaEsitoAutomatico', () => {
     ];
     expect(determinaEsitoAutomatico(azioni)).toBe('punto_A');
   });
+
+  it("un errore generico chiude il rally a favore dell'altra squadra", () => {
+    const azioni: Azione[] = [
+      creaAzione({ id: 'az1', squadra: 'A', fondamentale: 'battuta', valutazione: '-' }),
+      creaAzione({ id: 'az2', squadra: 'B', fondamentale: 'errore', valutazione: '=' }),
+    ];
+    expect(determinaEsitoAutomatico(azioni)).toBe('punto_A');
+  });
 });
 
 describe('squadraOpposta', () => {

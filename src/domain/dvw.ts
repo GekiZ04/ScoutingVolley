@@ -1,11 +1,13 @@
 import { RETE_X } from './courtPositions';
-import type { Azione, Punto, Squadra, TipoBattuta } from './types';
+import type { Azione, Fondamentale, Punto, Squadra, TipoBattuta } from './types';
 
 // Codici scout in stile DataVolley (.dvw): squadra (* casa = A, a ospite = B),
 // numero, fondamentale, tipo, valutazione, poi "~~~" (combinazione d'attacco e
 // chiamata, non rilevate) e zone di partenza/arrivo ricavate dalle coordinate.
 
-const LETTERA = { battuta: 'S', ricezione: 'R', attacco: 'A', muro: 'B' } as const;
+// L'errore generico non ha lettera DataVolley: le sue azioni vengono saltate
+// prima di generare i codici (resta solo il codice punto).
+const LETTERA: Record<Fondamentale, string> = { battuta: 'S', ricezione: 'R', attacco: 'A', muro: 'B', errore: '' };
 const TIPO_BATTUTA: Record<TipoBattuta, string> = { salto_spin: 'Q', salto_flottante: 'M', flottante: 'H' };
 
 export const prefissoSquadra = (squadra: Squadra) => (squadra === 'A' ? '*' : 'a');
